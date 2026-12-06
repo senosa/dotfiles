@@ -15,4 +15,5 @@ IMPORTANT:
 
 # Git operations
 - git commit、amend、rebase、reset、force-push、branch削除、PR作成は、明示依頼があった時だけ実行する。
+- ただし、プロジェクトの AGENTS.md（または CLAUDE.md）が自律で行ってよい git 操作を定めている場合は、それに従う。
 - commit メッセージは日本語で記述する。形式はプロジェクトの CLAUDE.md に従い、指定がない場合は `type(scope): 説明` の Conventional Commits 形式を使う。
