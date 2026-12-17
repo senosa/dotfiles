@@ -7,7 +7,7 @@ export HISTSIZE=290000 SAVEHIST=290000 HISTFILE=~/.zhistory
 export WORDCHARS='*?_-.[]~&;!#$%^(){}<>'
 
 export XDG_CONFIG_HOME="$HOME/.config"
-export EDITOR='zed --wait' VISUAL='zed --wait' PAGER='less'
+export EDITOR='nvim' VISUAL='nvim' PAGER='less'
 export BAT_THEME='Catppuccin Mocha'
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export LESS='-F -g -i -M -R -w -X -z-4 -j10'
