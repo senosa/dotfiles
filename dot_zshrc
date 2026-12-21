@@ -251,7 +251,18 @@ export FZF_ALT_C_OPTS="--preview 'tree -aC -L 1 {} | head -200'"
 eval "$(sheldon source)"
 
 # prompt
+# 既定はシンプル版。STARSHIP_CONFIG を外すと作り込み版（標準の starship.toml）になる
+export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship-simple.toml"
 eval "$(starship init zsh)"
+
+# シンプル版 ⇄ 作り込み版を切り替える（現在のシェルのみ）
+function prompt-toggle {
+  if [[ -n "$STARSHIP_CONFIG" ]]; then
+    unset STARSHIP_CONFIG
+  else
+    export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship-simple.toml"
+  fi
+}
 
 # zoxide
 eval "$(zoxide init zsh)"
