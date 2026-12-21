@@ -139,7 +139,10 @@ alias gp='git push'
 alias rm='trash'
 
 alias c='claude'
-alias n='nvim'
+
+# 引数なしならカレントディレクトリを開く
+function n { command nvim "${@:-.}"; }                         # LazyVim
+function nv { NVIM_APPNAME=nvim-mini command nvim "${@:-.}"; }  # 素の Neovim
 
 #
 # Zstyles

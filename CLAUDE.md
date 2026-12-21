@@ -56,6 +56,8 @@ chezmoi cd
 | `dot_config/gh/` | `~/.config/gh/` | GitHub CLI 設定 |
 | `dot_config/karabiner/` | `~/.config/karabiner/` | キーボードカスタマイズ |
 | `dot_config/lnav/` | `~/.config/lnav/` | ログビューア設定（Catppuccin テーマ） |
+| `dot_config/nvim/` | `~/.config/nvim/` | LazyVim（`n` と `EDITOR` で起動） |
+| `dot_config/nvim-mini/` | `~/.config/nvim-mini/` | プラグインなしの素の Neovim（`nv` で起動） |
 | `dot_config/zed/` | `~/.config/zed/` | Zed エディタ設定 |
 | `dot_claude/` | `~/.claude/` | Claude Code 設定（`CLAUDE.md` は全プロジェクト共通のグローバル指示） |
 
