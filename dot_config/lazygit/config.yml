@@ -1,3 +1,8 @@
+gui:
+  theme:
+    # 既定の明るい青（Catppuccin Mocha の #89b4fa）では、選択した行の文字が読めない
+    selectedLineBgColor:
+      - "#2b3a67"
 git:
   diffRenderers:
     - colorArg: always
