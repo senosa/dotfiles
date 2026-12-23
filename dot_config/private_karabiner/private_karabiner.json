@@ -141,7 +141,7 @@
                         ]
                     },
                     {
-                        "description": "左Command単体 → 英数, 右Command単体 → かな",
+                        "description": "左Command単体 → 英数, 右Command単体 → かな（表示と実際の入力がずれても直るよう、逆のキーを先に送る）",
                         "manipulators": [
                             {
                                 "from": {
@@ -155,7 +155,7 @@
                                         "lazy": true
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "japanese_eisuu" }],
+                                "to_if_alone": [{ "key_code": "japanese_kana" }, { "key_code": "japanese_eisuu" }],
                                 "to_if_held_down": [{ "key_code": "left_command" }],
                                 "type": "basic"
                             },
@@ -171,7 +171,7 @@
                                         "lazy": true
                                     }
                                 ],
-                                "to_if_alone": [{ "key_code": "japanese_kana" }],
+                                "to_if_alone": [{ "key_code": "japanese_eisuu" }, { "key_code": "japanese_kana" }],
                                 "to_if_held_down": [{ "key_code": "right_command" }],
                                 "type": "basic"
                             }
