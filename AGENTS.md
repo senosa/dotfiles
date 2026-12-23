@@ -57,13 +57,16 @@ chezmoi cd
 | `dot_config/btop/` | `~/.config/btop/` | システムモニター設定 |
 | `dot_config/gh/` | `~/.config/gh/` | GitHub CLI 設定 |
 | `dot_config/homebrew/` | `~/.config/homebrew/` | Brewfile（`brew bundle --global` で手動インストール） |
+| `dot_config/gallery-dl/` | `~/.config/gallery-dl/` | gallery-dl 設定（保存先とファイル名の置き換え） |
 | `dot_config/karabiner/` | `~/.config/karabiner/` | キーボードカスタマイズ |
 | `dot_config/lnav/` | `~/.config/lnav/` | ログビューア設定（Catppuccin テーマ） |
 | `dot_config/nvim/` | `~/.config/nvim/` | LazyVim（`n` と `EDITOR` で起動） |
 | `dot_config/nvim-mini/` | `~/.config/nvim-mini/` | プラグインなしの素の Neovim（`nv` で起動） |
 | `dot_config/zed/` | `~/.config/zed/` | Zed エディタ設定 |
+| `dot_config/opencode/` | `~/.config/opencode/` | opencode の表示設定（Catppuccin テーマ） |
 | `dot_claude/` | `~/.Codex/` | Codex 設定（`AGENTS.md` は全プロジェクト共通のグローバル指示） |
 | `dot_codex/` | `~/.codex/` | Codex の共通指示・許可ルール・キー割り当て（`config.toml` はアプリが書き換えるため管理しない） |
+| `private_Library/` | `~/Library/` | IINA のキー割り当て |
 
 ## テーマ・スタイル
 
