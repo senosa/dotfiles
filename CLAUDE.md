@@ -63,6 +63,7 @@ chezmoi cd
 | `dot_config/nvim-mini/` | `~/.config/nvim-mini/` | プラグインなしの素の Neovim（`nv` で起動） |
 | `dot_config/zed/` | `~/.config/zed/` | Zed エディタ設定 |
 | `dot_claude/` | `~/.claude/` | Claude Code 設定（`CLAUDE.md` は全プロジェクト共通のグローバル指示） |
+| `dot_codex/` | `~/.codex/` | Codex の共通指示・許可ルール・キー割り当て（`config.toml` はアプリが書き換えるため管理しない） |
 
 ## テーマ・スタイル
 

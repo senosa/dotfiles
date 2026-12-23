@@ -1,0 +1,16 @@
+prefix_rule(pattern=["gh", "issue", "list"], decision="allow")
+prefix_rule(pattern=["uv", "run", "pytest"], decision="allow")
+prefix_rule(pattern=["uv", "run", "ruff"], decision="allow")
+prefix_rule(pattern=["gh", "auth", "status"], decision="allow")
+# hlib: .git は :workspace のサンドボックスで読み取り専用のため、定型の git 操作は昇格の審査を省く（2026-12-08）
+prefix_rule(pattern=["git", "add"], decision="allow")
+prefix_rule(pattern=["git", "commit"], decision="allow")
+prefix_rule(pattern=["git", "fetch"], decision="allow")
+prefix_rule(pattern=["git", "pull", "--ff-only"], decision="allow")
+prefix_rule(pattern=["git", "merge", "--ff-only"], decision="allow")
+prefix_rule(pattern=["git", "switch"], decision="allow")
+prefix_rule(pattern=["git", "worktree", "add"], decision="allow")
+# hlib: fetch・commit と && でつないだ確認も全体で照合できるよう、読み取りだけの git を足す（2026-12-09）
+# git diff・git log 全体は --output で任意のファイルに書けるので入れない
+prefix_rule(pattern=["git", "status"], decision="allow")
+prefix_rule(pattern=["git", "diff", "--check"], decision="allow")

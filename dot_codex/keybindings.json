@@ -1,0 +1,10 @@
+[
+  {
+    "command": "openAvatarOverlay",
+    "key": null
+  },
+  {
+    "command": "searchChats",
+    "key": "Ctrl+Tab"
+  }
+]
