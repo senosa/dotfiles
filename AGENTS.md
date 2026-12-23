@@ -46,6 +46,7 @@ chezmoi cd
 | ソースパス | 展開先 | 用途 |
 |---|---|---|
 | `dot_zshrc` | `~/.zshrc` | Zsh 設定 |
+| `dot_zprofile` | `~/.zprofile` | ログインシェルの設定（Homebrew の PATH） |
 | `dot_config/git/` | `~/.config/git/` | Git 設定（delta + Catppuccin テーマ） |
 | `dot_config/ghostty/` | `~/.config/ghostty/` | Ghostty ターミナル設定 |
 | `dot_config/sheldon/` | `~/.config/sheldon/` | Zsh プラグインマネージャー設定 |
