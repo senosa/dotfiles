@@ -5,6 +5,7 @@
 #   公式サイト  … BetterTouchTool（Homebrew 経由は開発元が非推奨）
 #                 Eagle（画像管理。cask の eagle は Autodesk の別アプリ）
 #   自前ビルド  … cooViewer
+#   公式インストーラ … Claude Code（コマンド版。自動更新のため。デスクトップアプリは cask の claude）
 
 # シェル・表示
 brew "bash"
@@ -35,6 +36,7 @@ brew "shellcheck"
 brew "tree-sitter-cli" # nvim-treesitter のパーサーのビルド用
 brew "uv"
 brew "anomalyco/tap/opencode-v2", trusted: true
+cask "codex" # コマンド版。デスクトップアプリは chatgpt
 
 # ファイル・メディア
 brew "dust"
