@@ -53,7 +53,7 @@ chezmoi cd
 | `dot_config/sheldon/` | `~/.config/sheldon/` | Zsh プラグインマネージャー設定 |
 | `dot_config/starship.toml` | `~/.config/starship.toml` | プロンプト設定（作り込み版。`prompt-toggle` で切り替え） |
 | `dot_config/starship-simple.toml` | `~/.config/starship-simple.toml` | プロンプト設定（シンプル版、既定） |
-| `dot_config/mise/` | `~/.config/mise/` | 言語バージョン管理（Node/Python/Go/Rust/Deno） |
+| `dot_config/mise/` | `~/.config/mise/` | 言語バージョン管理（Node/Python） |
 | `dot_config/yazi/` | `~/.config/yazi/` | ファイルマネージャー設定 |
 | `dot_config/btop/` | `~/.config/btop/` | システムモニター設定 |
 | `dot_config/gh/` | `~/.config/gh/` | GitHub CLI 設定 |

@@ -58,7 +58,7 @@ brew bundle --global
 ### 5. 言語とプラグインを入れる
 
 ```sh
-mise install     # Node / Python / Go / Rust / Deno
+mise install     # Node / Python
 ya pkg install   # yazi のプラグインとテーマ
 nvim             # 初回起動でプラグインが入る
 ```
