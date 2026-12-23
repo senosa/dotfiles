@@ -1,0 +1,83 @@
+# 使い方: brew bundle --global
+# 載せる基準は「クリーンインストール後も日常的に使うか」。
+# Homebrew で入れないアプリ:
+#   App Store   … Spark Desktop, Pixea, AdGuard Mini, Keynote, Numbers, Pages
+#   公式サイト  … BetterTouchTool（Homebrew 経由は開発元が非推奨）
+#                 Eagle（画像管理。cask の eagle は Autodesk の別アプリ）
+#   自前ビルド  … cooViewer
+
+# シェル・表示
+brew "bash"
+brew "bat"
+brew "coreutils"
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "ripgrep"
+brew "sheldon"
+brew "starship"
+brew "tlrc"
+brew "tree"
+brew "vivid"
+brew "zoxide"
+
+# 開発
+brew "chezmoi"
+brew "gh"
+brew "ghq"
+brew "git"
+brew "git-delta"
+brew "lazygit"
+brew "mise"
+brew "neovim"
+brew "ruff"
+brew "shellcheck"
+brew "tree-sitter-cli" # nvim-treesitter のパーサーのビルド用
+brew "uv"
+brew "anomalyco/tap/opencode-v2", trusted: true
+
+# ファイル・メディア
+brew "dust"
+brew "ffmpeg"
+brew "imagemagick"
+brew "libavif"
+brew "poppler"  # yazi の PDF プレビュー用
+brew "rclone"
+brew "sevenzip" # yazi のアーカイブ表示用
+brew "yazi"
+
+# システム
+brew "btop"
+brew "lnav"
+brew "mas"
+
+# アプリ
+cask "1password"
+cask "chatgpt"
+cask "claude"
+cask "cmux"
+cask "daisydisk"
+cask "discord"
+cask "dropbox"
+cask "ghostty"
+cask "gitkraken"
+cask "google-chrome"
+cask "iina"
+cask "karabiner-elements"
+cask "keka"
+cask "logi-options+"
+cask "megacmd-app"
+cask "opencode-desktop"
+cask "raycast"
+cask "shottr"
+cask "steam"
+cask "stuible/tap/disbar", trusted: true
+cask "transmission"
+cask "zed"
+
+# フォント
+cask "font-udev-gothic-nf"
+
+# uv で入れる Python 製ツール
+uv "gallery-dl"
+uv "pre-commit"

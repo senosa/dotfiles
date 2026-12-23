@@ -55,6 +55,7 @@ chezmoi cd
 | `dot_config/yazi/` | `~/.config/yazi/` | ファイルマネージャー設定 |
 | `dot_config/btop/` | `~/.config/btop/` | システムモニター設定 |
 | `dot_config/gh/` | `~/.config/gh/` | GitHub CLI 設定 |
+| `dot_config/homebrew/` | `~/.config/homebrew/` | Brewfile（`brew bundle --global` で手動インストール） |
 | `dot_config/karabiner/` | `~/.config/karabiner/` | キーボードカスタマイズ |
 | `dot_config/lnav/` | `~/.config/lnav/` | ログビューア設定（Catppuccin テーマ） |
 | `dot_config/nvim/` | `~/.config/nvim/` | LazyVim（`n` と `EDITOR` で起動） |
