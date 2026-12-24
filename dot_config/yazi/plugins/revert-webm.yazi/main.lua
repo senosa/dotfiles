@@ -1,5 +1,5 @@
-local PYTHON = "/Users/sen/src/github.com/senosa/hlib/.venv/bin/python"
-local SCRIPT = "/Users/sen/src/github.com/senosa/hlib/scripts/revert_rename_webm.py"
+local PYTHON = "/Users/sen/work/hlib/.venv/bin/python"
+local SCRIPT = "/Users/sen/work/hlib/scripts/revert_rename_webm.py"
 
 -- ya.sync() 経由で cx（UI スレッド）から選択中ファイルのパスを取得
 local get_paths = ya.sync(function(_)
