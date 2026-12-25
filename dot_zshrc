@@ -64,6 +64,9 @@ setopt IGNORE_EOF
 # Bindkeys
 #
 
+# EDITOR=nvim を引き継いだシェル（chezmoi cd など）で vi モードになるのを防ぐ
+bindkey -e
+
 bindkey "^P" history-beginning-search-backward
 bindkey "^N" history-beginning-search-forward
 
