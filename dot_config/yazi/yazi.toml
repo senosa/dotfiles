@@ -16,8 +16,8 @@ prepend_previewers = [
 ]
 
 [preview]
-max_width = 10000
-max_height = 10000
+max_width = 2000
+max_height = 2000
 image_quality = 85 # Bump from default 75 to 85-90 for sharper retina rendering
 
 [opener]
