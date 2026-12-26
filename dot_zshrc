@@ -270,6 +270,19 @@ function prompt-toggle {
 # zoxide
 eval "$(zoxide init zsh)"
 
+# cd: 実在するディレクトリなら普通の cd、なければ zoxide で探して行き先を表示
+function zd {
+  if (( $# == 0 )); then
+    builtin cd ~
+  elif [[ -d $1 ]]; then
+    builtin cd "$1"
+  else
+    z "$@" && printf '\U000F17A9 %s\n' "$PWD"
+  fi
+}
+alias cd='zd'
+compdef __zoxide_z_complete zd  # 補完は z と同じ（ディレクトリのみ）
+
 # yazi
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
