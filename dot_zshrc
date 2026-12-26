@@ -283,6 +283,9 @@ function zd {
 alias cd='zd'
 compdef __zoxide_z_complete zd  # 補完は z と同じ（ディレクトリのみ）
 
+# try: 実験用ディレクトリの作成と検索（置き場所は ~/work/tries）
+eval "$(try init ~/work/tries)"
+
 # yazi
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd

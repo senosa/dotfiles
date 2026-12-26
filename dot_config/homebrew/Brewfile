@@ -19,6 +19,7 @@ brew "sheldon"
 brew "starship"
 brew "tlrc"
 brew "tree"
+brew "try" # 実験用ディレクトリの作成と検索。依存で Ruby も入る（mise 管理外）
 brew "vivid"
 brew "zoxide"
 
