@@ -44,8 +44,10 @@ brew "dust"
 brew "ffmpeg"
 brew "imagemagick"
 brew "libavif"
+brew "mkvtoolnix" # gallery-dl のうごイラ変換用（hlib）
 brew "poppler"  # yazi の PDF プレビュー用
 brew "rclone"
+brew "rsync" # hlib のバックアップ用（macOS 標準の openrsync は不可）
 brew "sevenzip" # yazi のアーカイブ表示用
 brew "yazi"
 
