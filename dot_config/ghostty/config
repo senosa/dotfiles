@@ -24,6 +24,10 @@ theme = Catppuccin Mocha
 # palette = 14=#6bd7ca
 # palette = 15=#bac2de
 
+# 背景色と近くて読めない文字を黒か白に補正する（pre-commit の Passed / Failed 対策）
+# 1.7 は Failed（約 1.6）を補正し、Surface1 の文字（約 1.8）は変えない値
+minimum-contrast = 1.7
+
 background-opacity = 0.9
 background-blur = macos-glass-regular
 unfocused-split-opacity = 0.7
