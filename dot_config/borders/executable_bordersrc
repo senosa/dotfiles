@@ -1,0 +1,13 @@
+#!/bin/bash
+
+options=(
+  style=round
+  width=8.0
+  hidpi=on
+  active_color=0xffa6e3a1   # Catppuccin Mocha Green
+  inactive_color=0x00000000 # 透明（枠なし）
+  blacklist="Shottr,IINA"
+)
+
+borders "${options[@]}"
+

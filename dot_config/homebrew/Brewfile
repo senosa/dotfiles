@@ -50,6 +50,7 @@ brew "sevenzip" # yazi のアーカイブ表示用
 brew "yazi"
 
 # システム
+brew "felixkratz/formulae/borders", trusted: true, start_service: true # アクティブなウィンドウの枠
 brew "btop"
 brew "lnav"
 brew "mas"

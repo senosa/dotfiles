@@ -55,6 +55,7 @@ chezmoi cd
 | `dot_config/starship-simple.toml` | `~/.config/starship-simple.toml` | プロンプト設定（シンプル版、既定） |
 | `dot_config/mise/` | `~/.config/mise/` | 言語バージョン管理（Node/Python） |
 | `dot_config/yazi/` | `~/.config/yazi/` | ファイルマネージャー設定 |
+| `dot_config/borders/` | `~/.config/borders/` | JankyBorders の設定（アクティブなウィンドウの枠。`brew services` で常駐） |
 | `dot_config/btop/` | `~/.config/btop/` | システムモニター設定 |
 | `dot_config/gh/` | `~/.config/gh/` | GitHub CLI 設定 |
 | `dot_config/homebrew/` | `~/.config/homebrew/` | Brewfile（`brew bundle --global` で手動インストール） |
