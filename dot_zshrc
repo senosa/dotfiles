@@ -295,4 +295,21 @@ function y() {
   command rm -f -- "$tmp"
 }
 
+# border: JankyBorders の枠の色を一時的に変える（例: border red）
+# 再起動すると ~/.config/borders/bordersrc の色に戻る
+function border {
+  local -A colors=(  # Catppuccin Mocha
+    green  a6e3a1
+    red    f38ba8
+    sky    89dceb
+    yellow f9e2af
+    mauve  cba6f7
+  )
+  if [[ -z $1 || -z ${colors[$1]} ]]; then
+    print -u2 "使い方: border <${(koj:|:)colors}>"
+    return 1
+  fi
+  borders active_color=0xff${colors[$1]}
+}
+
 compdef _python_m_complete python
