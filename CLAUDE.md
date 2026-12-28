@@ -68,6 +68,7 @@ chezmoi cd
 | `dot_config/opencode/` | `~/.config/opencode/` | opencode の表示設定（Catppuccin テーマ） |
 | `dot_claude/` | `~/.claude/` | Claude Code 設定（`CLAUDE.md` は全プロジェクト共通のグローバル指示） |
 | `dot_codex/` | `~/.codex/` | Codex の共通指示・許可ルール・キー割り当て（`config.toml` はアプリが書き換えるため管理しない） |
+| `dot_local/bin/` | `~/.local/bin/` | 自作スクリプト（`ghostty-scrollback`: Ghostty の履歴を LazyVim で開く。Karabiner の Ctrl+Shift+Space から呼ぶ） |
 | `private_Library/` | `~/Library/` | IINA のキー割り当て |
 
 ## テーマ・スタイル

@@ -1,0 +1,69 @@
+#!/bin/zsh -f
+#
+# Ghostty の履歴と表示中の画面を、新しい分割の LazyVim で開く（tmux のコピーモードの代わり）
+# Karabiner の Ctrl+Shift+Space から呼ばれる。
+#
+#   ghostty-scrollback                前面の Ghostty の内容を書き出して開く
+#   ghostty-scrollback --view <path>  書き出したファイルを nvim で開き、閉じたら削除する
+
+path=(/opt/homebrew/bin $path)
+
+if [[ $1 == --view ]]; then
+  file=$2
+  # 誤って別のファイルを消さないよう、Ghostty が書き出すファイル名だけを受け付ける
+  [[ $file == /*/screen.txt && -f $file ]] || { print -u2 "invalid file: $file"; exit 1 }
+  cleanup() { command rm -f -- $file; rmdir -- ${file:h} 2>/dev/null }
+  trap cleanup EXIT
+  trap 'exit 1' HUP TERM
+  # 末尾の空行を飛ばして、最後の出力の行から始める
+  nvim -n -R -c 'setlocal nospell' -c 'call cursor(prevnonblank("$"), 1)' -- $file
+  cleanup
+  # command を指定した分割は、終了後もキー入力を待って残る（Ghostty の仕様）ため、自分で閉じる
+  osascript -e 'on run argv' \
+    -e 'tell application "Ghostty" to close (first terminal whose tty is (item 1 of argv))' \
+    -e 'end run' -- $(tty)
+  exit
+fi
+
+exec osascript - ${0:A} <<'APPLESCRIPT'
+use framework "AppKit"
+use scripting additions
+
+on run argv
+  set viewer to item 1 of argv
+  set pb to current application's NSPasteboard's generalPasteboard()
+
+  tell application "Ghostty" to set source to focused terminal of selected tab of front window
+
+  -- パスはクリップボード経由でしか受け取れないため、元の内容を控えておく
+  set saved to current application's NSMutableArray's array()
+  repeat with oldItem in (pb's pasteboardItems() as list)
+    set newItem to current application's NSPasteboardItem's alloc()'s init()
+    repeat with t in (oldItem's types() as list)
+      set d to oldItem's dataForType:t
+      if d is not missing value then newItem's setData:d forType:t
+    end repeat
+    saved's addObject:newItem
+  end repeat
+
+  set oldCount to pb's changeCount() as integer
+  tell application "Ghostty" to perform action "write_screen_file:copy,plain" on source
+  repeat 100 times
+    if (pb's changeCount() as integer) is not oldCount then exit repeat
+    delay 0.02
+  end repeat
+  if (pb's changeCount() as integer) is oldCount then error "Ghostty から書き出し結果を受け取れませんでした"
+
+  set filePath to (pb's stringForType:(current application's NSPasteboardTypeString)) as text
+  pb's clearContents()
+  if (saved's |count|() as integer) > 0 then pb's writeObjects:saved
+  if filePath does not end with "/screen.txt" then error "想定外のパスです: " & filePath
+
+  tell application "Ghostty"
+    set cfg to new surface configuration
+    set command of cfg to (quoted form of viewer) & " --view " & (quoted form of filePath)
+    set viewTerminal to split source direction down with configuration cfg
+    perform action "toggle_split_zoom" on viewTerminal
+  end tell
+end run
+APPLESCRIPT

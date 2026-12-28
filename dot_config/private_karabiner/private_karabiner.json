@@ -113,6 +113,25 @@
                         ]
                     },
                     {
+                        "description": "Ghostty: Ctrl+Shift+Space → 履歴を LazyVim で開く（Space → Shift より前に置く）",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": ["^com\\.mitchellh\\.ghostty$"],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": { "mandatory": ["control", "shift"] }
+                                },
+                                "to": [{ "shell_command": "\"$HOME/.local/bin/ghostty-scrollback\"" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Space → Shift, Space単体 → Space",
                         "manipulators": [
                             {
