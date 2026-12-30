@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* 標準 UI の Liquid Glass に似せたすりガラス風。本物はプラグインからは使えない */
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+        font: 14px/1.4 -apple-system, sans-serif;
+        color: #fff;
+        cursor: default;
+      }
+      #panel {
+        box-sizing: border-box;
+        width: calc(100% - 32px);
+        max-width: 900px;
+        margin-bottom: 24px;
+        padding: 12px 18px;
+        border-radius: 16px;
+        /* 白い映像の上でも文字が読めるよう、ぼかした背景を暗くする */
+        background: rgb(30 30 46 / 40%);
+        -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(65%);
+        backdrop-filter: blur(14px) saturate(180%) brightness(65%);
+        box-shadow:
+          inset 0 0 0 0.5px rgb(255 255 255 / 25%),
+          inset 0 1px 0 rgb(255 255 255 / 30%),
+          0 4px 16px rgb(0 0 0 / 25%);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+      #name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      #index,
+      .time {
+        flex: none;
+        color: rgb(255 255 255 / 80%);
+      }
+      #bar {
+        position: relative;
+        height: 4px;
+        margin: 12px 0 10px;
+        border-radius: 2px;
+        background: rgb(255 255 255 / 30%);
+      }
+      #fill {
+        position: relative;
+        width: 0;
+        height: 100%;
+        border-radius: 2px;
+        background: #fff;
+      }
+      #fill::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        top: -4px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panel">
+      <div class="row"><span id="name"></span><span id="index"></span></div>
+      <div id="bar"><div id="fill"></div></div>
+      <div class="row time"><span id="position"></span><span id="duration"></span></div>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function formatTime(seconds) {
+        const s = Math.max(0, Math.floor(seconds));
+        const pad = (n) => String(n).padStart(2, "0");
+        const h = Math.floor(s / 3600);
+        const m = Math.floor(s / 60) % 60;
+        return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
+      }
+
+      iina.onMessage("update", ({ name, position, duration, index, count }) => {
+        const ratio = duration > 0 ? Math.min(Math.max(position / duration, 0), 1) : 0;
+        $("name").textContent = decodeURIComponent(name);
+        $("index").textContent = count > 1 ? `${index} / ${count}` : "";
+        $("fill").style.width = `${ratio * 100}%`;
+        $("position").textContent = formatTime(position);
+        $("duration").textContent = duration > 0 ? formatTime(duration) : "--:--";
+      });
+    </script>
+  </body>
+</html>

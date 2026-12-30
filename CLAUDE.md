@@ -70,7 +70,7 @@ chezmoi cd
 | `dot_claude/` | `~/.claude/` | Claude Code 設定（`CLAUDE.md` は全プロジェクト共通のグローバル指示） |
 | `dot_codex/` | `~/.codex/` | Codex の共通指示・許可ルール・キー割り当て（`config.toml` はアプリが書き換えるため管理しない） |
 | `dot_local/bin/` | `~/.local/bin/` | 自作スクリプト（`ghostty-scrollback`: Ghostty の履歴を LazyVim で開く。Karabiner の Ctrl+Shift+Space から呼ぶ） |
-| `private_Library/` | `~/Library/` | IINA のキー割り当てと自作プラグイン（`dir-nav`: X / C で前後のディレクトリへ移動して再生） |
+| `private_Library/` | `~/Library/` | IINA のキー割り当てと自作プラグイン（`dir-nav`: X / C で前後のディレクトリへ移動して再生、`now-playing`: A でファイル名と再生位置を表示） |
 
 ## テーマ・スタイル
 

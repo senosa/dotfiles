@@ -66,7 +66,7 @@ chezmoi cd
 | `dot_config/opencode/` | `~/.config/opencode/` | opencode の表示設定（Catppuccin テーマ） |
 | `dot_claude/` | `~/.Codex/` | Codex 設定（`AGENTS.md` は全プロジェクト共通のグローバル指示） |
 | `dot_codex/` | `~/.codex/` | Codex の共通指示・許可ルール・キー割り当て（`config.toml` はアプリが書き換えるため管理しない） |
-| `private_Library/` | `~/Library/` | IINA のキー割り当てと自作プラグイン（`dir-nav`: X / C で前後のディレクトリへ移動して再生） |
+| `private_Library/` | `~/Library/` | IINA のキー割り当てと自作プラグイン（`dir-nav`: X / C で前後のディレクトリへ移動して再生、`now-playing`: A でファイル名と再生位置を表示） |
 
 ## テーマ・スタイル
 

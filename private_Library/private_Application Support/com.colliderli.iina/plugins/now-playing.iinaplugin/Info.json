@@ -1,0 +1,11 @@
+{
+  "name": "Now Playing",
+  "identifier": "local.senosa.now-playing",
+  "version": "1.0.0",
+  "description": "再生中のファイルの名前と再生位置を 1 キーで表示する",
+  "author": {
+    "name": "senosa"
+  },
+  "entry": "main.js",
+  "permissions": ["video-overlay"]
+}

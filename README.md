@@ -109,7 +109,7 @@ mas install 6445813049 1507782672 1440147259   # Spark Desktop, Pixea, AdGuard M
 
 - Karabiner-Elements、BetterTouchTool、Raycast、Shottr などに、求められた権限をシステム設定で許可する
 - IINA の設定 → キー割り当て で `my` を選ぶ
-- IINA の設定 → プラグイン で Directory Navigator を有効にする
+- IINA の設定 → プラグイン で Directory Navigator と Now Playing を有効にする
 - 設定のずれがないか確認する（何も表示されなければよい）
 
   ```sh
