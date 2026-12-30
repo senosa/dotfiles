@@ -127,21 +127,9 @@ alias lt='ll -T -L=2'      # in tree view.
 alias lta='lt -a'
 alias lm='ll -humU -s=mod'  # sorted by modified date, most recent last with headers
 
-alias g='git'
-alias gst='git status'
-alias gss='git status --short --branch'
-alias gd='git diff'
-alias gds='git diff --staged'
-alias ga='git add'
-alias gaa='git add --all'
-alias gc='git commit --verbose'
-alias glo='git log --oneline --decorate'
-alias glog='git log --oneline --decorate --graph'
-alias gp='git push'
+# git・chezmoi などの略語は ~/.config/zsh-abbr/abbreviations.zsh（zsh-abbr）で管理する
 
 alias rm='trash'
-
-alias c='claude'
 
 # 引数なしならカレントディレクトリを開く
 function n { command nvim "${@:-.}"; }                         # LazyVim
@@ -251,7 +239,16 @@ EOF
 export FZF_ALT_C_OPTS="--preview 'tree -aC -L 1 {} | head -200'"
 
 # sheldon
+ABBR_EXPERIMENTAL_COMMAND_POSITION_REGULAR_ABBREVIATIONS=2  # && や | の後ろでも略語を展開する（2 は起動時の警告なし）
 eval "$(sheldon source)"
+
+# zsh-abbr
+# 読み込み中の印を付けないと、略語 1 個ごとに約 9ms の待ちが入る（zsh-abbr の内部変数。効かなくなっても遅くなるだけ）
+if (( $+functions[abbr] )); then
+  ABBR_LOADING_USER_ABBREVIATIONS=1
+  source "$XDG_CONFIG_HOME/zsh-abbr/abbreviations.zsh"
+  unset ABBR_LOADING_USER_ABBREVIATIONS
+fi
 
 # prompt
 # 既定はシンプル版。STARSHIP_CONFIG を外すと作り込み版（標準の starship.toml）になる

@@ -51,6 +51,7 @@ chezmoi cd
 | `dot_config/git/` | `~/.config/git/` | Git 設定（delta + Catppuccin テーマ） |
 | `dot_config/ghostty/` | `~/.config/ghostty/` | Ghostty ターミナル設定 |
 | `dot_config/sheldon/` | `~/.config/sheldon/` | Zsh プラグインマネージャー設定 |
+| `dot_config/zsh-abbr/` | `~/.config/zsh-abbr/` | git・chezmoi などの略語（zsh-abbr。命名の規則はファイル冒頭に記載） |
 | `dot_config/starship.toml` | `~/.config/starship.toml` | プロンプト設定（作り込み版。`prompt-toggle` で切り替え） |
 | `dot_config/starship-simple.toml` | `~/.config/starship-simple.toml` | プロンプト設定（シンプル版、既定） |
 | `dot_config/mise/` | `~/.config/mise/` | 言語バージョン管理（Node/Python） |
