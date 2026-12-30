@@ -1,0 +1,11 @@
+{
+  "name": "Directory Navigator",
+  "identifier": "local.senosa.dir-nav",
+  "version": "1.0.0",
+  "description": "再生中のファイルがあるディレクトリの前後のディレクトリへ移動して再生する",
+  "author": {
+    "name": "senosa"
+  },
+  "entry": "main.js",
+  "permissions": ["show-osd", "file-system"]
+}
