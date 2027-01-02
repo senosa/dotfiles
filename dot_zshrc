@@ -310,3 +310,8 @@ function border {
 }
 
 compdef _python_m_complete python
+
+# Ghostty のシェル統合（自動では最初のシェルにしか入らないため、exec zsh 後も Cmd+↑ などが効くように読み込む）
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
+  source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
+fi
